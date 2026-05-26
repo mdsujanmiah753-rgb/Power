@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakibul Islam Rana - Hacker Birthday</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Courier New, monospace;
+}
+
+body{
+background:black;
+overflow:hidden;
+color:#00ff66;
+min-height:100vh;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+text-align:center;
+}
+
+.topbar{
+border:2px solid #00ff66;
+padding:15px;
+border-radius:20px;
+margin-bottom:25px;
+box-shadow:0 0 20px #00ff66;
+font-size:28px;
+text-shadow:0 0 10px #00ff66;
+background:rgba(0,0,0,0.8);
+}
+
+.scan{
+margin-top:15px;
+font-size:18px;
+line-height:1.8;
+}
+
+.main{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.box{
+width:250px;
+border:2px solid #00ff66;
+padding:20px;
+border-radius:20px;
+background:rgba(0,0,0,0.8);
+box-shadow:0 0 25px #00ff66;
+text-align:left;
+}
+
+.box h2{
+text-align:center;
+margin-bottom:15px;
+}
+
+.box p{
+margin:12px 0;
+font-size:18px;
+}
+
+.profile{
+width:320px;
+height:320px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid #00ff66;
+box-shadow:0 0 40px #00ff66;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 20px #00ff66;}
+to{box-shadow:0 0 60px #00ff66;}
+}
+
+.bigText{
+margin-top:35px;
+font-size:60px;
+font-weight:bold;
+text-shadow:0 0 20px #00ff66;
+animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+from{opacity:0.7;}
+to{opacity:1;}
+}
+
+.message{
+margin-top:30px;
+border:2px solid #00ff66;
+padding:25px;
+border-radius:20px;
+background:rgba(0,0,0,0.8);
+box-shadow:0 0 25px #00ff66;
+font-size:22px;
+line-height:1.8;
+text-align:left;
+}
+
+.button{
+margin-top:35px;
+display:inline-block;
+padding:18px 40px;
+font-size:24px;
+color:#00ff66;
+border:2px solid #00ff66;
+border-radius:50px;
+text-decoration:none;
+box-shadow:0 0 25px #00ff66;
+transition:0.4s;
+background:black;
+}
+
+.footer{
+margin-top:40px;
+font-size:18px;
+opacity:0.8;
+}
+
+@media(max-width:768px){
+.bigText{
+font-size:40px;
+}
+
+.profile{
+width:240px;
+height:240px;
+}
+
+.box{
+width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="topbar">
+⚠ ACCESS GRANTED ⚠
+<div class="scan">
+> Initiating Birthday Protocol...<br>
+> Target Identified : Rakibul Islam Rana
+</div>
+</div>
+
+<div class="main">
+
+<div class="box">
+<h2>SYSTEM STATUS</h2>
+<p>✔ Friendship : MAX</p>
+<p>✔ Loyalty : 100%</p>
+<p>✔ Birthday Level : LEGEND</p>
+<p>✔ Mood : AWESOME</p>
+<p>✔ Status : UNSTOPPABLE</p>
+</div>
+
+<div>
+<img class="profile" src="https://via.placeholder.com/320">
+</div>
+
+<div class="box">
+<h2>DATA INFO</h2>
+<p>NAME : Rana</p>
+<p>ROLE : Hacker King</p>
+<p>POWER : MAXIMUM</p>
+<p>LEVEL : BOSS MODE</p>
+<p>STATUS : ACTIVE</p>
+</div>
+
+</div>
+
+<div class="bigText">
+HAPPY BIRTHDAY<br>
+RAKIBUL ISLAM RANA 👑
+</div>
+
+<div class="message">
+Dear Rakibul Islam Rana,<br><br>
+
+Today is not just a birthday...<br>
+Today a legend was born 😎🔥<br><br>
+
+May your life be filled with success,
+happiness, money and unforgettable moments 💚<br><br>
+
+Stay dangerous. Stay awesome.<br>
+Keep shining like a real hacker king 👑
+</div>
+
+<a class="button" href="#">
+🎁 CLICK FOR SURPRISE 🎁
+</a>
+
+<div class="footer">
+SYSTEM STATUS : LEGEND MODE ACTIVATED 🚀
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const fontSize = 14;
+const columns = canvas.width/fontSize;
+const drops = [];
+
+for(let x=0;x<columns;x++) {
+drops[x]=1;
+}
+
+function draw(){
+ctx.fillStyle='rgba(0,0,0,0.05)';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle='#00ff66';
+ctx.font=fontSize+'px monospace';
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+
+drops[i]++;
+}
+}
+
+setInterval(draw,35);
+</script>
+
+</body>
+</html>
